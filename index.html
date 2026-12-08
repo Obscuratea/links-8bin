@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Obscuratea · Links</title>
+  <meta name="description" content="Everywhere to find Obscuratea: Twitch, YouTube, Instagram, Discord, GitHub, Ko-fi and Patreon." />
+  <meta name="theme-color" content="#0b0912" />
+  <link rel="canonical" href="https://links.8bin.net/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="8bin" />
+  <meta property="og:title" content="Obscuratea · Links" />
+  <meta property="og:description" content="Streams, videos and free desktop software. All the links in one place." />
+  <meta property="og:url" content="https://links.8bin.net/" />
+  <meta property="og:image" content="https://projects.8bin.net/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0912;
+      --text: #f1edff;
+      --dim: #a49cbf;
+      --a1: #b3a0ff;
+      --a2: #ff86bd;
+      --grad: linear-gradient(90deg, var(--a1), var(--a2));
+      --glass: rgba(24, 19, 40, .55);
+      --line: rgba(179, 160, 255, .16);
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Space Grotesk", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--a2); outline-offset: 4px; border-radius: 18px; }
+
+    /* ---------- background layers ---------- */
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .aurora {
+      position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(40% 35% at 25% 20%, rgba(122, 47, 130, .45), transparent 70%),
+        radial-gradient(35% 30% at 80% 30%, rgba(71, 52, 129, .55), transparent 70%),
+        radial-gradient(45% 40% at 60% 90%, rgba(197, 56, 122, .28), transparent 70%);
+      filter: blur(40px);
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08); }
+    }
+    .scan {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+      mix-blend-mode: overlay;
+    }
+    .spot {
+      position: fixed; z-index: 1; pointer-events: none;
+      width: 520px; height: 520px; left: 0; top: 0; border-radius: 50%;
+      background: radial-gradient(circle, rgba(179,160,255,.14), transparent 65%);
+      transform: translate(-50%, -50%);
+      transition: opacity .4s;
+    }
+
+    /* ---------- HUD frame ---------- */
+    .hud { position: fixed; inset: 18px; z-index: 2; pointer-events: none; font: 11px/1 var(--mono); color: rgba(179,160,255,.5); letter-spacing: .12em; text-transform: uppercase; }
+    .hud i { position: absolute; width: 22px; height: 22px; border-color: rgba(179,160,255,.45); border-style: solid; }
+    .hud i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .hud i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+    .hud i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+    .hud i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+    .hud > span { position: absolute; }
+    .hud .tl { top: 8px; left: 34px; }
+    .hud .tr { top: 8px; right: 34px; }
+    .hud .bl { bottom: 8px; left: 34px; }
+    .hud .br { bottom: 8px; right: 34px; }
+    .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6dffb0; box-shadow: 0 0 8px #6dffb0; margin-right: 8px; vertical-align: 1px; animation: blink 2s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+
+    /* ---------- layout ---------- */
+    main {
+      position: relative; z-index: 3;
+      width: min(560px, 100% - 2.5rem);
+      margin: 0 auto;
+      padding: clamp(3.5rem, 9vh, 6rem) 0 4rem;
+    }
+
+    header { text-align: center; margin-bottom: 2.4rem; }
+    .mark {
+      position: relative; width: 132px; height: 132px; margin: 0 auto 1.4rem;
+      display: grid; place-items: center;
+    }
+    .mark .ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--a1), var(--a2), transparent 40%, var(--a1) 60%, var(--a2), var(--a1));
+      -webkit-mask: radial-gradient(circle, transparent 61px, #000 62px);
+              mask: radial-gradient(circle, transparent 61px, #000 62px);
+      animation: spin 6s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(255,134,189,.5));
+    }
+    .mark .ring.two {
+      inset: 12px; opacity: .35; animation-duration: 10s; animation-direction: reverse;
+      -webkit-mask: radial-gradient(circle, transparent 52px, #000 53px);
+              mask: radial-gradient(circle, transparent 52px, #000 53px);
+    }
+    .mark .core {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #2a2142, #120e1d 70%);
+      display: grid; place-items: center;
+      box-shadow: inset 0 0 24px rgba(179,160,255,.25), 0 0 40px rgba(122,47,130,.5);
+    }
+    .mark svg { width: 64px; }
+    .mark .base { opacity: .3; }
+    .mark .trace { stroke-dasharray: 150; animation: trace 4s ease-in-out infinite; }
+    @keyframes trace { 0% { stroke-dashoffset: 150; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -150; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    h1 {
+      margin: 0; font-size: clamp(2.4rem, 8vw, 3.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1;
+      position: relative; display: inline-block;
+      background: linear-gradient(90deg, #fff 0%, var(--a1) 30%, var(--a2) 60%, #fff 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sheen 6s linear infinite;
+    }
+    @keyframes sheen { to { background-position: -200% 0; } }
+    h1::before, h1::after {
+      content: attr(data-text); position: absolute; inset: 0;
+      background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent;
+      opacity: 0;
+    }
+    h1.glitch::before { opacity: .8; transform: translate(-3px, 0); clip-path: inset(10% 0 55% 0); filter: hue-rotate(60deg); }
+    h1.glitch::after  { opacity: .8; transform: translate(3px, 0);  clip-path: inset(60% 0 8% 0);  filter: hue-rotate(-60deg); }
+
+    .tag {
+      margin: .9rem 0 0; font: 13px/1.5 var(--mono); color: var(--dim); letter-spacing: .04em; min-height: 1.5em;
+    }
+    .tag .caret { display: inline-block; width: .55em; height: 1.05em; background: var(--a2); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+
+    /* ---------- link cards ---------- */
+    .links { display: grid; gap: .85rem; }
+    .card {
+      --c: var(--a1);
+      position: relative; display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.15rem; border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      transform-style: preserve-3d;
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+      transition: transform .25s ease, border-color .25s, box-shadow .25s, background .25s;
+      overflow: hidden; isolation: isolate;
+      opacity: 0; animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards;
+      animation-delay: calc(var(--i) * 70ms + 250ms);
+    }
+    @keyframes rise { from { opacity: 0; translate: 0 18px; scale: .98; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+    /* rotating light border on hover */
+    .card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
+      background: conic-gradient(from var(--ang, 0deg), transparent 0 60%, var(--c) 75%, var(--a2) 85%, transparent 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0; transition: opacity .3s;
+      animation: orbit 2.4s linear infinite;
+    }
+    @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    @keyframes orbit { to { --ang: 360deg; } }
+    /* pointer glow inside card */
+    .card::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .card:hover, .card:focus-visible {
+      border-color: transparent;
+      background: rgba(30, 24, 52, .7);
+      box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--c) 55%, transparent);
+    }
+    .card:hover::before, .card:focus-visible::before,
+    .card:hover::after,  .card:focus-visible::after { opacity: 1; }
+
+    .icon {
+      flex: none; width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center;
+      background: color-mix(in srgb, var(--c) 16%, #0f0c18);
+      border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+      transform: translateZ(30px);
+      transition: background .25s, box-shadow .25s;
+    }
+    .icon svg { width: 22px; height: 22px; fill: var(--c); transition: fill .25s; }
+    .card:hover .icon { background: var(--c); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 70%, transparent); }
+    .card:hover .icon svg { fill: #fff; }
+    .card[data-light]:hover .icon svg { fill: #0b0912; }
+
+    .meta { min-width: 0; flex: 1; transform: translateZ(20px); }
+    .name { font-weight: 600; font-size: 1.05rem; letter-spacing: .01em; }
+    .handle { font: 12px/1.4 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .go {
+      flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+      color: var(--dim); transition: transform .3s, color .3s;
+      transform: translateZ(20px);
+    }
+    .go svg { width: 16px; height: 16px; }
+    .card:hover .go { color: var(--text); transform: translateZ(20px) translateX(3px) rotate(-45deg); }
+
+    /* featured (Twitch) */
+    .card.feature { padding: 1.3rem 1.25rem; }
+    .card.feature .icon { width: 56px; height: 56px; border-radius: 16px; }
+    .card.feature .icon svg { width: 28px; height: 28px; }
+    .card.feature .name { font-size: 1.25rem; }
+    .badge {
+      font: 600 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 999px; margin-left: .5rem; vertical-align: 3px;
+      color: #e9dcff; background: rgba(145,70,255,.25); border: 1px solid rgba(145,70,255,.5);
+    }
+
+    .section-label {
+      display: flex; align-items: center; gap: .8rem; margin: 1.6rem 0 .2rem;
+      font: 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: rgba(179,160,255,.6);
+    }
+    .section-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+    footer { margin-top: 2.6rem; text-align: center; font: 12px/1.6 var(--mono); color: var(--dim); }
+    footer a { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    @media (max-width: 520px) {
+      .hud .tr, .hud .br, .hud .bl, .hud i:nth-child(3), .hud i:nth-child(4) { display: none; }
+      .card { padding: .9rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .card { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+    <span class="tl"><span class="dot"></span>8bin / links</span>
+    <span class="tr" id="clock">--:--:--</span>
+    <span class="bl">sys.obscuratea</span>
+    <span class="br">v2027.0</span>
+  </div>
+
+  <main>
+    <header>
+      <div class="mark" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring two"></div>
+        <div class="core">
+          <svg viewBox="8 16 48 32">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#b3a0ff" />
+                <stop offset="1" stop-color="#ff86bd" />
+              </linearGradient>
+            </defs>
+            <path class="base" d="M32 32C38 22 51 22 51 32C51 42 38 42 32 32C26 22 13 22 13 32C13 42 26 42 32 32Z" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round" />
+            <path class="trace" d="M32 32C38 22 51 22 51 32C51 42 38 42 32 32C26 22 13 22 13 32C13 42 26 42 32 32Z" fill="none" stroke="url(#g)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+      <h1 data-text="Obscuratea">Obscuratea</h1>
+      <p class="tag"><span id="type">Streams, videos and free desktop software.</span><span class="caret"></span></p>
+    </header>
+
+    <nav class="links" aria-label="Links">
+      <a class="card feature" style="--i:0; --c:#9146ff" href="https://www.twitch.tv/0bscuratea" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></span>
+        <span class="meta"><div class="name">Twitch <span class="badge">Streams</span></div><div class="handle">twitch.tv/0bscuratea</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" style="--i:1; --c:#ff3b3b" href="https://www.youtube.com/@joshiewoah" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+        <span class="meta"><div class="name">YouTube</div><div class="handle">youtube.com/@joshiewoah</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" style="--i:2; --c:#f0447a" href="https://www.instagram.com/joshiewoah/" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+        <span class="meta"><div class="name">Instagram</div><div class="handle">instagram.com/joshiewoah</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" style="--i:3; --c:#5865f2" href="https://discord.gg/uqV26sCQFq" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+        <span class="meta"><div class="name">Discord</div><div class="handle">discord.gg/uqV26sCQFq</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <div class="section-label">Build</div>
+
+      <a class="card" style="--i:4; --c:#e8e4ff" data-light href="https://github.com/Obscuratea" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+        <span class="meta"><div class="name">GitHub</div><div class="handle">github.com/Obscuratea</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" style="--i:5; --c:#b3a0ff" href="https://projects.8bin.net/" rel="noopener">
+        <span class="icon"><svg viewBox="8 16 48 32" aria-hidden="true" style="width:26px"><path d="M32 32C38 22 51 22 51 32C51 42 38 42 32 32C26 22 13 22 13 32C13 42 26 42 32 32Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" style="stroke:var(--c)"/></svg></span>
+        <span class="meta"><div class="name">Projects</div><div class="handle">projects.8bin.net</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <div class="section-label">Support</div>
+
+      <a class="card" style="--i:6; --c:#ff5e5b" href="https://ko-fi.com/obscuratea" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.220 24 9.208v-.415c0-3.247-2.130-5.507-5.792-5.870-1.558-.156-2.650-.208-6.857-.208m0 1.947c4.208 0 5.090.052 6.571.182 2.624.311 4.130 1.584 4.130 4v.390c0 2.156-1.792 3.844-3.870 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.090-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.260 6.390-.260m6.547 2.287c-.416 0-.650.234-.650.546v2.935c0 .311.234.545.650.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.390.182c-1.818 0-3.013 1.480-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.870 1.429 2.649 1.896a1.470 1.470 0 0 0 1.507 0c.780-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></span>
+        <span class="meta"><div class="name">Ko-fi</div><div class="handle">ko-fi.com/obscuratea</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" style="--i:7; --c:#ff6b5a" href="https://patreon.com/Obscuratea" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.540c-.039 3.411.302 12.396 5.369 12.460 3.765.047 4.326-4.804 6.068-7.141 1.240-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg></span>
+        <span class="meta"><div class="name">Patreon</div><div class="handle">patreon.com/Obscuratea</div></span>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </nav>
+
+    <footer>
+      <p>© <span id="yr">2026</span> <a href="https://projects.8bin.net/">8bin</a> · Obscuratea</p>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // HUD clock
+    const clock = document.getElementById('clock');
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); };
+    tick(); setInterval(tick, 1000);
+
+    // Typed tagline, cycling
+    const lines = [
+      'Streams, videos and free desktop software.',
+      'Live on Twitch as 0bscuratea.',
+      'Building audio mixers, trackers and themes.',
+    ];
+    const type = document.getElementById('type');
+    if (!reduce) {
+      let li = 0, ci = lines[0].length, del = false;
+      const step = () => {
+        const s = lines[li];
+        if (!del) {
+          ci++;
+          if (ci > s.length) { del = true; return setTimeout(step, 2600); }
+        } else {
+          ci--;
+          if (ci === 0) { del = false; li = (li + 1) % lines.length; }
+        }
+        type.textContent = lines[li].slice(0, ci);
+        setTimeout(step, del ? 22 : 45);
+      };
+      setTimeout(() => { del = true; step(); }, 3200);
+    }
+
+    // Occasional glitch on the title
+    const h1 = document.querySelector('h1');
+    if (!reduce) {
+      const glitch = () => {
+        h1.classList.add('glitch');
+        setTimeout(() => h1.classList.remove('glitch'), 120 + Math.random() * 120);
+        setTimeout(glitch, 2500 + Math.random() * 4000);
+      };
+      setTimeout(glitch, 1800);
+    }
+
+    // Cursor spotlight + card tilt/glow
+    const spot = document.querySelector('.spot');
+    addEventListener('pointermove', (e) => {
+      spot.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`;
+    }, { passive: true });
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', `${x * 100}%`);
+          card.style.setProperty('--my', `${y * 100}%`);
+          card.style.setProperty('--ry', `${(x - .5) * 8}deg`);
+          card.style.setProperty('--rx', `${(.5 - y) * 8}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+
+    // Background: perspective grid + drifting particles with links
+    const cv = document.getElementById('bg');
+    const ctx = cv.getContext('2d');
+    let w, h, dpr, pts = [];
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (w * h) / 16000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+        r: Math.random() * 1.4 + .4,
+      }));
+    };
+    resize(); addEventListener('resize', resize);
+
+    let mx = -1e4, my = -1e4;
+    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+    const grid = (t) => {
+      const horizon = h * .62, vp = w / 2;
+      const g = ctx.createLinearGradient(0, horizon, 0, h);
+      g.addColorStop(0, 'rgba(179,160,255,0)');
+      g.addColorStop(1, 'rgba(255,134,189,.22)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = -14; i <= 14; i++) {
+        ctx.moveTo(vp + i * 6, horizon);
+        ctx.lineTo(vp + i * w * .14, h);
+      }
+      const off = (t * .00004) % 1;
+      for (let k = 0; k < 14; k++) {
+        const p = (k + off) / 14;
+        const y = horizon + (h - horizon) * p * p;
+        ctx.moveTo(0, y); ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+    };
+
+    const frame = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      grid(reduce ? 0 : t);
+      for (const p of pts) {
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy;
+          const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+          if (d2 < 14000) { p.x += dx * .012; p.y += dy * .012; }
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+        }
+      }
+      ctx.lineWidth = .6;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < 13000) {
+            ctx.strokeStyle = `rgba(179,160,255,${(1 - d / 13000) * .18})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = i % 3 ? 'rgba(179,160,255,.7)' : 'rgba(255,134,189,.8)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
