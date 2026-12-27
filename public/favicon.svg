@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8a6df0"/>
-      <stop offset="1" stop-color="#e0488f"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="#262626"/>
-  <path d="M32 32C38 22 51 22 51 32C51 42 38 42 32 32C26 22 13 22 13 32C13 42 26 42 32 32Z" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="0.00" y="0.00" width="64.00" height="64.00" rx="16.00" fill="#11111b"/><g transform="translate(32 32) scale(0.5696)" fill="none" stroke-width="13"><mask id="m10" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120"><path fill="#fff" d="M-60-60H60V60H-60z"/><path stroke="#000" stroke-width="18" d="M-6-6L6 6"/></mask><g mask="url(#m10)"><path stroke="#b4befe" d="M0 0L-11.96 12A17 17 0 1 1-11.96-12L0 0"/><path stroke="#f38ba8" d="M0 0L11.96-12A17 17 0 1 1 11.96 12L0 0"/></g><path stroke="#b4befe" d="M-11.96-12L.1.1"/><path stroke="#f38ba8" d="M0 0L11.96 12"/></g></svg>

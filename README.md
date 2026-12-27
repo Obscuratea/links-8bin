@@ -6,11 +6,11 @@ All of Obscuratea's links in one place: Twitch, YouTube, TikTok, Instagram, X, T
 
 ## What's here
 
-The whole site is one page: `public/index.html`. No build step, no framework.
+The whole site is one page: `public/index.html`, plus `wave.js` for the moving pills under the links. No build step, no framework. It shares its look, yesUI, with [8bin.net](https://8bin.net).
 
 ## How to publish
 
-`deploy.sh` sends the `public/` folder to Cloudflare Pages (project `links-8bin`).
+Pushing to `main` publishes it. `deploy.sh` does the same by hand: it sends the `public/` folder to Cloudflare Pages (project `links-8bin`).
 
 1. Log in to Cloudflare once: `npx wrangler login`
 2. Run `./deploy.sh`
