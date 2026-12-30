@@ -6,7 +6,7 @@ All of Obscuratea's links in one place: Twitch, YouTube, TikTok, Instagram, X, T
 
 ## What's here
 
-The whole site is one page: `public/index.html`, plus `wave.js` for the moving pills under the links. No build step, no framework. It shares its look, yesUI, with [8bin.net](https://8bin.net).
+The whole site is one page: `public/index.html`, plus `wave.js` for the moving glass tiles under the links and `hover.js` for the light under the pointer. No build step, no framework. It shares its look, yesUI (dark glass, violet to pink), with [8bin.net](https://8bin.net).
 
 ## How to publish
 
